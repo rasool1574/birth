@@ -1,8 +1,8 @@
 import {useState,useEffect,useRef} from 'react';import confetti from 'canvas-confetti';import {cakeSvg} from './cake';
 
 const colors=['#f3c66b','#f6a5b8','#fff4e6','#b76e4b'];
-const boom=(o={})=>confetti({particleCount:120,spread:100,origin:{y:.65},colors,...o});
-const fireworks=()=>[0,1,2,3,4].forEach(i=>setTimeout(()=>boom({particleCount:80,spread:360,startVelocity:28,origin:{x:.15+Math.random()*.7,y:.2+Math.random()*.3}}),i*400));
+const boom=(o={})=>confetti({spread:70,origin:{y:.65},colors,scalar:.8,ticks:120,...o,particleCount:Math.ceil((o.particleCount||100)*.25)});
+const fireworks=()=>[0,1,2].forEach(i=>setTimeout(()=>boom({particleCount:80,spread:360,startVelocity:28,origin:{x:.15+Math.random()*.7,y:.2+Math.random()*.3}}),i*400));
 
 
 const wishes=[
@@ -96,16 +96,21 @@ const a=document.createElement('a');a.href=c.toDataURL('image/png');a.download='
 const coupons=['Oru chocolate treat 🍫','Un kadhai full ah kekkuren 👂','Oru ice cream 🍦','Oru sanda la nee win 🏆','Un favourite snack 🍟','Oru naal no vambu 😇'];
 function Final({onBoom,onReplay}){const[gift,setGift]=useState('');const[spin,setSpin]=useState(false);
 const roll=()=>{setSpin(true);let n=0;const id=setInterval(()=>{setGift(coupons[Math.floor(Math.random()*6)]);if(++n>15){clearInterval(id);setSpin(false);onBoom()}},100)};
-return <div className="page rose-dark"><div className="wrap fin">
+return <div className="page lock"><Balloons/><div className="wrap fin"><div className="bunting">{'HAPPYBIRTHDAY'.split('').map((c,i)=><b key={i}>{c}</b>)}</div>
 <div className="fcard"><div className="crown">👑</div><p className="script big">Happy Birthday</p><h1>Kavipriya</h1>
 <div dangerouslySetInnerHTML={{__html:cakeSvg(false)}} className="svgcake"/>
 <p>Madam, nee porandha naal enakkum special dhaan da 🥹</p><p>Eppovum ippadiye sirichitte iru 🤍</p><p className="sign">Anbudan,<br/><b>Ikjas Rasool</b></p></div>
-<button className="btn" disabled={spin} onClick={roll}>🎡 {gift?'Innoru coupon edu':'Un birthday coupon edu'}</button>
+<button className="btn" disabled={spin} onClick={roll}>🎡 {gift?'Vera venuma? 😋':'Un birthday coupon edu'}</button>
 {gift&&<p className="coupon">{gift}<small>{spin?'...':'Screenshot edu da, naan tharen 😄'}</small></p>}
 <button className="btn" onClick={save}>💌 Birthday card download pannu</button>
 <button className="btn ghost" onClick={onReplay}>🔁 Innoru vaati paakalam</button></div></div>}
 
 const css=`
+.bln{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}.bln span{position:absolute;top:100%;animation:rise linear infinite}
+.bln i{display:block;position:relative;width:38px;height:48px;border-radius:50% 50% 50% 50%/45% 45% 55% 55%;background:radial-gradient(circle at 32% 28%,#fff9 0 8%,var(--c) 30%);opacity:.85;transform-origin:50% 0;animation:sway 3s ease-in-out infinite alternate}
+.bln i::before{content:'';position:absolute;top:100%;left:50%;border:4px solid transparent;border-bottom-color:var(--c);margin:-4px 0 0 -4px}.bln i::after{content:'';position:absolute;top:100%;left:50%;width:1px;height:56px;background:#fff6}
+@keyframes rise{to{transform:translateY(calc(-100dvh - 140px))}}@keyframes sway{from{transform:translateX(-9px) rotate(-7deg)}to{transform:translateX(9px) rotate(7deg)}}
+.page.lock{position:relative}.lock .wrap{position:relative;z-index:1}.fcard{position:relative}
 .fhalf,.fleaf{position:absolute;top:0;width:50%;height:100%}.fl{left:0}.fr,.fleaf{left:50%}.fleaf{transform-style:preserve-3d;pointer-events:none;z-index:5}
 .fstrip{position:absolute;top:0;height:100%;transform-origin:left center;transform-style:preserve-3d}
 .fface{position:absolute;top:0;left:0;width:calc(100% + 1px);height:100%;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden}
@@ -115,7 +120,7 @@ const css=`
 .gbtn{font-size:7rem;background:none;border:0;cursor:pointer;animation:pop .5s}.gbtn.s1{font-size:8rem}.gbtn.s2{font-size:9rem}@keyframes pop{50%{transform:rotate(12deg) scale(1.2)}}
 .meter{width:min(260px,80%);height:12px;margin:0 auto;border:1px solid #e8bd5f;border-radius:9px;overflow:hidden}.meter i{display:block;height:100%;background:#ffd97a}
 .fin{display:flex;flex-direction:column;align-items:center;gap:12px;width:min(440px,100%);margin:auto;text-align:center}
-.fcard{box-sizing:border-box;width:100%;padding:24px 18px;border:3px double #e8bd5f;border-radius:24px;background:linear-gradient(#5b1c3c,#250a1c);color:#fff4e6}
+.fcard{box-sizing:border-box;width:100%;padding:24px 18px;border:3px double #e8bd5f;border-radius:24px;background:linear-gradient(#4a1a5e,#1d0828);color:#fff4e6;box-shadow:0 0 34px #b03a6888}
 .fcard h1{color:#ffd97a;margin:0}.fcard .svgcake{max-width:220px;margin:auto}.fin .btn{width:100%}
 .coupon{width:100%;box-sizing:border-box;padding:16px;border:2px dashed #e8bd5f;border-radius:14px;background:#fff4e6;color:#4a2014;font-weight:700}.coupon small{display:block;font-weight:400}`;
 
@@ -162,7 +167,7 @@ const piece=<><rect x={x} y="18" width="64" height="294" rx="9" fill="url(#kkG)"
 return <g key={i} role="button" tabIndex={gone?-1:0} aria-label={'Break piece '+(i+1)} onClick={()=>{if(!gone)snap(i)}}>
 {gone?<><g className="kk-t"><g clipPath="url(#kkU)">{piece}</g></g><g className="kk-b"><g clipPath="url(#kkD)">{piece}</g></g></>:piece}</g>})}</svg>}
 
-const Balloons=()=><div className="balloons" aria-hidden="true">{[0,1,2,3,4,5].map(i=><i key={i} style={{left:i*18+2+"%",animationDelay:-i*2.3+"s",background:colors[i%4]}}/>)}</div>;
+const Balloons=()=><div className="bln" aria-hidden="true">{['#ff6f9f','#f3c66b','#b48cff','#ff9a76','#7fd1ff','#ff8fd0'].map((c,i)=><span key={i} style={{left:(i<3?1+i*7:66+(i-3)*11)+'%',animationDuration:11+(i*7)%6+'s',animationDelay:-i*2.7+'s'}}><i style={{'--c':c}}/></span>)}</div>;
 
 const N=10; // strips per page: they bend one after another to make the curve
 function Album({done}){
@@ -181,7 +186,7 @@ if(d<0&&n<10)set({k:n,p:Math.min(1,-d)});else if(d>0&&n>0)set({k:n-1,p:Math.max(
 const up=e=>{if(x0.current===null)return;const moved=e.clientX-x0.current;x0.current=null;const t=live.current;
 if(Math.abs(moved)<8){set(null);const r=e.currentTarget.getBoundingClientRect();flip(e.clientX>r.left+r.width/2?1:-1);return}
 if(t){const fwd=t.k===n;run(t.k,t.p,fwd?(t.p>.25?1:0):(t.p<.75?0:1))}};
-const side=i=>i===0?<div className="pg coverpage"><b>Madam<br/>Memories</b><span>♥</span><small>27 · 12</small></div>:i===19?<div className="pg"><b>Eppovum santhoshama iru da</b><span>🥹❤️</span></div>:<div className="pg"><div className="shot">{bad[i]?<div>📷<br/>Photo {i}</div>:<img draggable="false" src={`/photos/${i}.jpg`} alt={'Memory '+i} onError={()=>setBad(o=>({...o,[i]:true}))}/>}</div><p>{captions[(i-1)%captions.length]}</p><small>{i}</small></div>;
+const side=i=>i===0?<div className="pg coverpage"><b>Madam<br/>Memories</b><span>♥</span><small>27 · 12</small></div>:i===19?<div className="pg coverpage"><b>Eppovum santhoshama iru da</b><span>🥹❤️</span></div>:<div className="pg"><div className="shot">{bad[i]?<div>📷<br/>Photo {i}</div>:<img draggable="false" src={`/photos/${i}.jpg`} alt={'Memory '+i} onError={()=>setBad(o=>({...o,[i]:true}))}/>}</div><p>{captions[(i-1)%captions.length]}</p><small>{i}</small></div>;
 const p=turn?turn.p:0,k=turn?turn.k:n;
 const left=k>0?side(2*k-1):null,right=turn?(k<9?side(2*k+2):null):(n<10?side(2*n):null);
 const shiftOf=s=>s===0?-25:s===10?25:0,shift=turn?shiftOf(k)+(shiftOf(k+1)-shiftOf(k))*p:shiftOf(n);
