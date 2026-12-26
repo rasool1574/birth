@@ -35,6 +35,6 @@ const meows=[
 'Meow! Enna paakra? Birthday girl ku special attention venum pola!',
 'Purr... teasing ellam oru pakkam. Un sirippu eppovum miss aaga koodadhu, Black Cat.'
 ];
-const letter=`Hey Kavipriya! ❤️
-
-Happy Birthday, Madam! 🎂
+const letter = [
+  'Hey Kavipriya! ❤️',
+  '',
