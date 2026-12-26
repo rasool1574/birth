@@ -15,15 +15,15 @@ const wishes=[
 ['Sirippu','Kaaranam illaama kooda siri Madam 😄'],
 ['Sweet','Indha varusham full ah sweet ah irukkanum 🍫'],
 ['Nyabagam','Nalla nalla nyabagam niraya serkkalam da 📸']];
-const brownies=['Nee irundhaa bore eh adikkaadhu da 😄','Un kitta edhu venaalum sollalaam 🤍','Sila naal un oru message podhum 📱','Nee nalla kekkura aalu Madam 👂','Un nalla manasa maathikkaadha da 🌸','Innum niraya treat baaki irukku 😜','Unna maari friend kedaikkaradhu kashtam 🥹','Kadaisi piece unakku dhaan da 🍰'];
+const brownies=['Nee irundhaa bore eh adikkaadhu da 😄','Un kitta edhu venaalum sollalaam 🤍','Sila naal un oru message podhum 📱','Nan enna sonnalum kekura Madam 😏','Un nalla manasa maathikkaadha da 🌸','Innum niraya treat baaki irukku 😜','Unna maari friend kedaikkaradhu kashtam 🥹','Kadaisi piece unakku dhaan da 🍰'];
 const bars=['Mood off ah Madam? Chocolate saapdu 🍫','Un kavalai ellam karanju pogattum da 🤍','Konjam rest edu, neeyum mukkiyam 😌','Naalaavadhu piece enakku kudu da 😜'];
-const meows=['Meow! Black Cat ku innum oru vayasu koodiduchu 😹','Kovama? Moonji paaru, poori maari irukku 😼','Black Cat, treat eppo? Nazhuvaadha 🍕','Nee azhagu dhaan... thoongum bodhu mattum 😴','Scratch pannaadha da, birthday nu vidren 🐾','Black Cat ku attitude mattum full size 😎','Cake ah nee mattum saapta, sanda confirm 🎂','Seri seri, nee dhaan en favourite Black Cat 🖤'];
-const captions=['Indha naal marakka mudiyaadhu 🥹','Ippo paathaalum sirippu varudhu 😄','Andha sirippu dhaan highlight ✨','Saadha naal, special aayiduchu 🤍','Nalla company, nalla naal 🤝','Innoru vaati polaama da? 🚶','Niraya pesinom, niraya sirichom 😂','Neram ponadhe theriyala ⏳','Chinna nyabagam, romba pudikkum 🌸','Idhu dhaan namma friendship 🫶','Ippadiye sirichitte iru Madam 😊','Photo pazhasaagum, paasam aagaadhu 📸','Indha varusham kedacha nalla friend 🤍','Plan pannala, semma ah irundhuchu 🎉','Marakka mudiyaadha oru naal 💫','Innoru pudicha nyabagam 🌷','Innum niraya baaki irukku da 🙌','Eppovum santhoshama iru ❤️'];
+const meows=['Meow! Black Cat ku innum oru vayasu koodiduchu 😹','Kovama? Moonji paaru, nallava illa 😼','Black Cat, treat eppo? Nazhuvaadha 🍕','Scratch pannaadha da, birthday nu vidren 🐾','Black Cat ku attitude mattum full size 😎','Cake ah nee mattum saapta, sanda confirm 🎂','Seri seri, nee dhaan en favourite Black Cat 🖤'];
+const captions=['Indha naal marakka mudiyaadhu 🥹','Ippo paathaalum sirippu varudhu 😄','Andha sirippu dhaan highlight ✨','Saadha naal, special aayiduchu 🤍','Nalla company, nalla naal 🤝','Innoru vaati polaama da? 🚶','Niraya pesinom, niraya sirichom 😂','Neram ponadhe theriyathu da un kuta iruntha ⏳','Chinna nyabagam, ana romba nalla irukum 🌸','Idhu dhaan namma friendship da 🫶','Ippadiye sirichitte iru Madam 😊','Photo pazhasaagum, paasam aagaadhu 📸','Indha varusham kedacha nalla friend 🤍','Plan pannala, aana best ah amanjiduchu 🎉','Marakka mudiyaadha oru naal 💫','En best friend oda innoru azhagaana pakkam🌷','Innum niraya baaki irukku da 🙌','Eppovum santhoshama iru ❤️'];
 const letter=`Hey Madam 👋
 
 Happy Birthday da! 🎂
 
-Inniku mattum sirikkaama padi, konjam manasula irundhu solren 🤍
+Inniku mattum sirikkaama padi 😏
 
 Indha varusham dhaan friend aanom, aana romba naal pazhagina maari irukku 🥹
 
