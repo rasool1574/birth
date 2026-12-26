@@ -1,39 +1,40 @@
+import {useState,useEffect,useRef} from 'react';import confetti from 'canvas-confetti';import {music} from './fx';import {cakeSvg} from './cake';
+const colors=['#f3c66b','#f6a5b8','#fff4e6','#b76e4b'];
+const boom=(o={})=>confetti({particleCount:120,spread:100,origin:{y:.65},colors,...o});
+const fireworks=()=>[0,1,2,3,4].forEach(i=>setTimeout(()=>boom({particleCount:80,spread:360,startVelocity:28,origin:{x:.15+Math.random()*.7,y:.2+Math.random()*.3}}),i*400));
+const wishes=[
+['Santhosham','Un sirippu maari, un life la chinna chinna vishayangal kooda periya santhoshatha kondu varattum.'],
+['Health','Nalla saapdu, nalla thoongu, un health ah konjam extra care pannu. Unna nee paathuko, Madam.'],
+['Success','Nee edukkura effort ellam oru naal kandippa nalla result kudukkum. Un mela unakku nambikkai irukkanum.'],
+['Peace','Evlo busy ah irundhaalum, un manasukku konjam nimmadhi kidaikkattum. Unakku thevaiyana calm days neraya varattum.'],
+['Dreams','Nee aasai padra vishayangal ellam konjam konjama nijama aaganum. Give up pannama try pannite iru.'],
+['Friendship','Namma rendu perukkum evlo work irundhaalum, pesi sirikka time mattum eppovum irukkattum.'],
+['Laughter','Unakku sirikka reason thevaiye illa. Aana indha varusham sirikka reasons mattum neraya kidaikkattum.'],
+['Sweetness','Life la konjam chocolate, konjam adventure, neraya happy moments irukkattum. Treat mattum marandhudaadha!'],
+['Memories','Indha birthday year mudiyumbodhu, thirumbi paatha unakku pidicha memories neraya irukkanum.']
+];
+const brownies=[
+'Indha slice unakku. Un sirippu mattum ippadiye irukkanum.',
+'Un kooda irukkura simple moments kooda nalla memory aagidum.',
+'Sila conversations ku reason thevai illa; pesinaale day better aagidum.',
+'Unakku kashtama irundha sollu. Advice venumna sollu; illa summa kekkavum naan irukken.',
+'Un kindness ah maathikaadha. Adhu dhaan unna nee aakkudhu.',
+'Innum neraya laughs, random plans, and unforgettable memories namakku baaki irukku.',
+'Best friend kidaikkaradhu luck. Adha appreciate panna theriyanum. Lucky to have you, Madam.',
+'Kadaisi slice unakku dhaan... aana next time treat nee vaanganum!'
+];
+const bars=[
+'Madam, konjam break edunga. Ella responsibility um ippo konjam wait pannattum.',
+'Stress ah konjam side la vechidu. Indha small chocolate break unakkaga.',
+'Unakku happy ah irukka reason thevai illa. Sometimes just enjoy the moment.',
+'Chocolate share pannalaam... aana last piece pathi negotiation illa!'
+];
+const meows=[
+'Meow! Madam, indha cat ah vida stubborn ah irukka mudiyuma? 😼',
+'Purr... attitude full ah irukku, aana treat kudutha udane best friend!',
+'Meow! Enna paakra? Birthday girl ku special attention venum pola!',
+'Purr... teasing ellam oru pakkam. Un sirippu eppovum miss aaga koodadhu, Black Cat.'
+];
+const letter=`Hey Kavipriya! ❤️
 
-const pageFixes=`
-.lock .bunting,.lock .balloons{display:none!important}
-.lock .wrap{gap:10px!important;max-width:390px!important}
-.lock .pad{background:transparent!important;border:0!important;box-shadow:none!important;padding:2px 0!important}
-.lock .pad button{outline:none!important;box-shadow:none!important;-webkit-tap-highlight-color:transparent}
-.lock .pad button:focus,.lock .pad button:focus-visible{outline:none!important;box-shadow:none!important}
-.lock .tag{max-width:290px;line-height:1.5}
-.lock .hint{max-width:320px;line-height:1.55;text-align:center;border:0;background:#ffffff10;padding:10px 14px}
-.lock .pin-prompt{min-height:22px;margin:0;font-size:.9rem;color:#fff4e6}
-.lock .tiny-note{font-size:.75rem;opacity:.72;margin:0}
-.lock .eyebrow{font-size:.66rem;letter-spacing:.22em;color:#f3c66b;margin:0}
-.welcome-copy{max-width:310px;line-height:1.7;text-align:center;color:#fff4e6}
-.friendly-line{max-width:300px;line-height:1.55;text-align:center}
-.sound-meter{width:min(260px,80%);height:8px;border-radius:99px;background:#ffffff30;overflow:hidden}
-.sound-meter i{display:block;height:100%;border-radius:99px;background:#f3c66b;transition:width .1s}
-.kitty:focus,.kitty:focus-visible{outline:none}
-`;
-\nexport default function App(){const[pg,setPg]=useState(0);const[wipe,setWipe]=useState(false);const[play,setPlay]=useState(false);const[pin,setPin]=useState('');const[err,setErr]=useState('');const[w,setW]=useState(null);const[br,setBr]=useState(-1);const[kk,setKk]=useState([]);const[ate,setAte]=useState([]);const[sl,setSl]=useState([]);const[mw,setMw]=useState(-1);const[out,setOut]=useState(false);const[read,setRead]=useState(false);const[opening,setOpening]=useState(false);
-useEffect(()=>()=>music(false),[]);
-const to=n=>{if(wipe)return;setWipe(true);setTimeout(()=>setPg(n),650);setTimeout(()=>{setWipe(false);boom({particleCount:40})},1300)};
-const go=()=>to(pg+1);
-const press=k=>{if(k==='⌫'){setErr('');setPin(v=>v.slice(0,-1));return;}if(pin.length>=8)return;setErr('');const p=pin+k;setPin(p);if(p.length<8)return;if(p==='27122003'){fireworks();setTimeout(()=>to(1),300)}else setTimeout(()=>{setPin('');setErr('That is not quite right. Try once more!')},450)};
-const pages=[
-<Page t="lock"><div className="seal-ring">🎂</div><p className="eyebrow">A LITTLE BIRTHDAY SURPRISE</p><h1 className="script">Kavipriya</h1><p className="tag">A little something, made just for you. ✨</p><p className="hint">One question: What date do you celebrate your birthday? Enter it as DDMMYYYY.</p><p className="pin-prompt" role="alert">{err||'Enter the date to unlock your surprise.'}</p><div className={'dots'+(err?' shake':'')}>{[0,1,2,3,4,5,6,7].map(i=><i key={i} className={i<pin.length?'on':''}/>)}</div><div className="pad">{['1','2','3','4','5','6','7','8','9','','0','⌫'].map((k,i)=>k?<button type="button" key={i} aria-label={k==='⌫'?'Delete':k} onClick={()=>press(k)}>{k==='⌫'?'⌫':k}</button>:<span key={i}/>)}</div><p className="tiny-note">A date worth remembering. You know which one. 💛</p></Page>,
-<Page t="rose-dark" h="You made it, Madam! 🥹" ask="I have been putting together a few little surprises for you. Nothing complicated — just a few things to make you smile. Shall we?" yes="Open your gift 🎁" go={()=>{fireworks();go()}}><div className="gift">🎁</div><p className="welcome-copy">No big speech. No dramatic promises. Just a birthday made a little more special by your favourite friend. (You can decide if I qualify.)</p></Page>,
-<Page t="rose-dark" h="Today is all yours ✨" ask="I hope this new year brings you good people, good opportunities, peaceful days, and lots of reasons to laugh." yes="Let the birthday fun begin" go={go}><p className="date">27 December</p><h1><span className="script">Happy Birthday</span>Kavipriya</h1><Cake/><p className="friendly-line">Have the loveliest day, Madam. You deserve it. ❤️</p></Page>,
-<Page t="velvet" h="A box of little wishes 🍫" ask="Pick a chocolate. There is a small birthday wish hidden inside each one." yes="There is cake waiting" go={go} ready={ate.length>0}><div className={'tray v'+ate.length%5}>{wishes.map(([n],i)=><span className="cup" key={n}>{!ate.includes(i)&&<button className={'choc k'+i%5} aria-label={n+' chocolate'} onClick={()=>{setAte([...ate,i]);setW(i);boom({particleCount:18,spread:50,startVelocity:22,colors:['#4a2014','#8d4a2e','#f3c66b']})}}/>}</span>)}</div><p className="note">{w===null?'Choose any chocolate to reveal a wish.':wishes[w][1]}</p>{ate.length===9&&<button className="btn" onClick={()=>setAte([])}>Open the wish box again</button>}</Page>,
-<Page t="brown" h="A cake, just for you 🍰" ask="Tap a slice to enjoy it. I promise I will not ask you to share." yes="One more surprise" go={go} ready={sl.length>0}><svg className="pie" viewBox="0 0 320 260"><ellipse cx="160" cy="180" rx="158" ry="70" fill="#b98a35"/><ellipse cx="160" cy="173" rx="158" ry="70" fill="#ffe7ae"/>{[5,6,4,7,3,0,2,1].map(i=>{const rad=d=>d*Math.PI/180,p=d=>[160+140*Math.cos(rad(d)),90+68*Math.sin(rad(d))],A=i*45,C=A+45,M=A+22.5,[a,b]=p(A),[c,d]=p(C),[e,f]=p(M),arc=`A140 68 0 0 1 ${c} ${d}`,gone=sl.includes(i),face=(x,y)=>['#3b170d','#a8623c','#fff0d8','#a8623c','#d3203f','#a8623c'].map((col,k)=>{const t=[0,8,26,34,48,54,70];return <path key={k} d={`M160 ${90+t[k]}L${x} ${y+t[k]}L${x} ${y+t[k+1]}L160 ${90+t[k+1]}Z`} fill={col} stroke={col} strokeWidth=".6"/>});return <g key={i} className={gone?'eaten':''} style={{'--x':Math.cos(rad(M))*60+'px','--y':Math.sin(rad(M))*30-40+'px'}} role="button" tabIndex={gone?-1:0} aria-label={'Eat slice '+(i+1)} onClick={()=>
-<Page t="kit" h="A little KitKat break 🍫" ask="Four pieces. Four chances to take a break. Tap each piece to snap it." yes="Someone is waiting for you" go={go} ready={kk.length>0}><svg className="kk" viewBox="0 0 280 330"><defs><linearGradient id="kf"><stop offset="0" stop-color="#b5591f"/><stop offset=".25" stop-color="#8f3d12"/><stop offset=".8" stop-color="#7a300c"/><stop offset="1" stop-color="#4a1a04"/></linearGradient><clipPath id="up"><path d="M0 0H280V160l-9 7-8-4-10 6-9-7-11 5-9-4-10 7-12-6-9 5-11-7-8 6-12-3-10 6-9-8-11 6-9-4-12 6-10-7-9 5-11-6-10 7-9-4-12 5-9-6-11 4-10 3-19-4Z"/></clipPath><clipPath id="down"><path d="M0 330H280V160l-9 7-8-4-10 6-9-7-11 5-9-4-10 7-12-6-9 5-11-7-8 6-12-3-10 6-9-8-11 6-9-4-12 6-10-7-9 5-11-6-10 7-9-4-12 5-9-6-11 4-10 3-19-4Z"/></clipPath></defs>
-<style>{`.half-k{transform-box:fill-box;transform-origin:center}.broken .top{animation:kTop 1.9s ease-in-out forwards}.broken .bottom{animation:kBottom 1.9s ease-in-out forwards}.broken{pointer-events:none}.wafer{opacity:0}.broken .wafer{opacity:1;transition:opacity .1s .35s}@keyframes kTop{6%{transform:translateX(-3px)}12%{transform:translateX(3px)}18%{transform:translateX(0)}42%,70%{transform:translate(-5px,-16px) rotate(-7deg);opacity:1}100%{transform:translate(-30px,-80px) rotate(-22deg);opacity:0}}@keyframes kBottom{6%{transform:translateX(3px)}12%{transform:translateX(-3px)}18%{transform:translateX(0)}42%,70%{transform:translate(5px,16px) rotate(7deg);opacity:1}100%{transform:translate(30px,90px) rotate(22deg);opacity:0}}`}</style>
-{kk.length<4&&<rect x="34" y="12" width="212" height="306" rx="10" fill="#5a2108"/>}{[0,1,2,3].map(i=>{const x=40+i*50,gone=kk.includes(i),finger=<><rect x={x} y="18" width="50" height="294" rx="5" fill="url(#kf)" stroke="#3b1402" strokeWidth="1.5"/><path d={`M${x+3} 21h44l-8 12h-28Z`} fill="#c9743a"/><path d={`M${x+3} 309h44l-8-12h-28Z`} fill="#471803"/><rect x={x+9} y="33" width="32" height="264" rx="2" fill="url(#kf)" stroke="#a9521f"/><rect x={x+12} y="38" width="4" height="254" rx="2" fill="#fff" opacity=".13"/>{[['#3b1402',-1],['#d98a52',1],['#7a300c',0]].map(([f,o])=><text key={f} transform={`translate(${x+33+o} ${165+o}) rotate(-90)`} textAnchor="middle" fontFamily="Poppins,sans-serif" fontWeight="800" fontStyle="italic" fontSize="23" letterSpacing="1" fill={f}>Kit Kat</text>)}</>;
-return <g key={i} className={'bar'+(gone?' broken':'')} role="button" tabIndex={gone?-1:0} aria-label={'Break finger '+(i+1)} onClick={()=>{if(gone)return;setKk([...kk,i]);setTimeout(()=>boom({particleCount:35,spread:70,startVelocity:20,colors:['#e8bd78','#6b2a0e','#a04c1e']}),350)}}>{['up','down'].map((h,n)=><g key={h} className={'half-k '+(n?'bottom':'top')}><g clipPath={`url(#${h})`}>{finger}<g className="wafer"><rect x={x+3} y={n?160:150} width="44" height="20" fill="#f3d9a8"/><path d={`M${x+3} ${n?169:156}h44M${x+3} ${n?175:162}h44`} stroke="#a8713c" strokeWidth="2.5"/></g></g></g>)}</g>})}</svg><p className="note">{kk.length?bars[(kk.length-1)%4]:'Tap a KitKat piece to break it.'}</p>{kk.length===4&&<button className="btn" onClick={()=>setKk([])}>Have another break</button>}</Page>,
-<Page t="night" h="For my Black Cat 🐈‍⬛" ask="Tap the cat. It has a few things to say — most of them are complaints." yes="Time for your birthday wish" go={go} ready={mw>=0}><p className="bubble">{mw<0?'Go on, tap me. I promise I am only slightly dramatic.':meows[mw%4]}</p><button className="kitty" aria-label="Tap the cat" onClick={()=>{setMw(mw+1);boom({particleCount:30,colors:['#ff7aa8','#f3c66b']})}}><svg viewBox="0 0 240 250"><path className="tl" d="M170 215c55 5 60-55 30-62" fill="none" stroke="#17131f" strokeWidth="20" strokeLinecap="round"/><ellipse cx="120" cy="198" rx="58" ry="46" fill="#17131f"/><path d="M40 90L45 14Q48 4 58 12L100 45ZM200 90L195 14Q192 4 182 12L140 45Z" fill="#17131f"/><path d="M53 62L55 27L84 50ZM187 62L185 27L156 50Z" fill="#ff9dbb"/><ellipse cx="120" cy="108" rx="94" ry="76" fill="#17131f"/>{mw<0?[78,162].map(x=><g key={x}><circle cx={x} cy="108" r="25" fill="#ffd45c"/><circle cx={x} cy="110" r="19" fill="#08060c"/><circle cx={x+8} cy="100" r="8" fill="#
-<Page t="rose" h={out?'May your wish find its way to you ✨':'Make a wish, Madam'} ask="Take a quiet moment, think of something you truly want, and blow out the candles." yes="Take a look at our memories" go={go} ready={out}><Cake out={out}/>{!out&&<Blow quiet={()=>{music(false);setPlay(false)}} onOut={()=>{setOut(true);fireworks()}}/>}</Page>,
-<Page t="rose-dark" h="A few moments worth keeping 📸"><Album done={()=>{fireworks();go()}}/></Page>,
-<Page t="rose-dark" h="A little note for you 💌" ask="One last thing before the final birthday card." yes="Show me" go={()=>{fireworks();go()}} ready={read}>{read?<article className="paper"><header>Happy Birthday</header>{letter.split('\n\n').map((x,i)=><p key={i} style={{animationDelay:i*1.2+'s'}}>{x}</p>)}</article>:<><button className={'env'+(opening?' opening':'')} aria-label="Tap to open the letter" onClick={()=>{if(opening)return;setOpening(true);setTimeout(()=>setRead(true),1100)}}><span className="note-in">A note for you 💌</span><span className="front"/><span className="flap"/><span className="seal">♥</span></button><p>Tap the envelope to open your note.</p></>}</Page>,
-<Page t="rose-dark"><div className="card"><div className="crown">👑</div><p className="script big">Happy Birthday</p><h1>Kavipriya</h1><div className="medal">27 · 12</div><Cake/><p>Keep smiling, Madam. I hope this year is kind to you.</p><p className="sign">With friendship,<br/><b>Ikjas Rasool</b></p></div><button className="btn" onClick={fireworks}>Celebrate! 🎉</button><button className="btn" onClick={save}>Save your birthday card</button><button className="btn ghost" onClick={()=>{setW(null);setAte([]);setSl([]);setKk([]);setMw(-1);setOut(false);setRead(false);setOpening(false);to(1)}}>Start the birthday surprise again</button></Page>];
-return <main><style>{pageFixes}</style>{pg>0&&<button className="music" aria-label="Play or pause music" onClick={()=>{music(!play);setPlay(!play)}}>{play?'❚❚':'♫'}</button>}<div key={pg}>{pages[pg]}</div>{wipe&&<div className="wipe"/>}</main>}
+Happy Birthday, Madam! 🎂
