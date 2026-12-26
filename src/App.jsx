@@ -82,7 +82,7 @@ x.textAlign='center';const t=(v,y,f,col)=>{x.font=f;x.fillStyle=col;x.fillText(v
 t('✨ 27 December ✨',140,'40px Poppins','#ffd97a');
 x.shadowColor='#ffb84d';x.shadowBlur=30;t('Happy Birthday',290,'140px "Great Vibes"','#ffe3a3');x.shadowBlur=0;
 t('Kavipriya',420,'800 108px "Playfair Display"','#fff4e6');
-const photo=await load('/photos/1.jpg');
+const photo=await load('/photos/2.jpg');
 const cake=await load('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(cakeSvg(false)));
 x.save();x.beginPath();x.arc(540,760,270,0,7);x.fillStyle='#fff4e6';x.fill();x.clip();
 const im=photo||cake;if(im){const w=im.width||500,h=im.height||500,k=photo?Math.max(540/w,540/h):Math.min(440/w,440/h);x.drawImage(im,540-w*k/2,760-h*k/2,w*k,h*k)}
