@@ -1,168 +1,61 @@
-import { useState, useEffect, useRef } from 'react';
-import confetti from 'canvas-confetti';
+import fs from 'fs';
+const file = fs.existsSync('src/App.jsx') ? 'src/App.jsx' : 'App.jsx';
+let s = fs.readFileSync(file, 'utf8').replace(/\r\n/g, '\n');
+if (fs.existsSync(file + '.backup')) s = fs.readFileSync(file + '.backup', 'utf8').replace(/\r\n/g, '\n');
+else fs.writeFileSync(file + '.backup', s);
+const missed = [];
+const swap = (a, b) => { if (s.includes(a)) s = s.split(a).join(b); else missed.push(a); };
+const cut = (from, to, put = '') => {
+  const i = s.indexOf(from), j = s.indexOf(to, i + 1);
+  if (i < 0 || j < 0) { missed.push(from); return; }
+  s = s.slice(0, i) + put + s.slice(j);
+};
 
-const colors = ['#f3c66b', '#f6a5b8', '#fff4e6', '#b76e4b'];
-const boom = (o = {}) =>
-  confetti({ particleCount: 120, spread: 100, origin: { y: 0.65 }, colors, ...o });
-const fireworks = () =>
-  [0, 1, 2, 3, 4].forEach((i) =>
-    setTimeout(() => boom({
-      particleCount: 80, spread: 360, startVelocity: 28,
-      origin: { x: 0.15 + Math.random() * 0.7, y: 0.2 + Math.random() * 0.3 },
-    }), i * 400)
-  );
+cut('const wishes=', 'const fixes=');
+cut('const save=async', 'const Cake=');
+cut('function Blow(', 'const Balloons=');
+cut('<p className="tag">', `<div className={'dots'`, `<LockHint err={err}/><p role="alert">{err||'Passcode podu Madam 🔐'}</p>`);
+cut('<Page t="rose-dark" h="Vaanga Madam', '<Page t="rose-dark" ask="Inniku', `<Gift Page={Page} done={()=>{fireworks();go()}}/>,\n`);
+cut('<Page t="rose-dark"><div className="card">', 'return <main>', `<Final onBoom={fireworks} onReplay={()=>{setW(null);setAte([]);setSl([]);setKk([]);setBn(0);setMw(-1);setOut(false);setRead(false);setOpening(false);to(1)}}/>];\n`);
+swap('{fixes}', '{fixes+css}');
 
-const wishes = [
-  ['Santhosham', 'Un sirippu maari, un life la chinna chinna vishayangal kooda periya santhoshatha kondu varattum.'],
-  ['Health', 'Nalla saapdu, nalla thoongu, un health ah konjam extra care pannu. Unna nee paathuko, Madam.'],
-  ['Success', 'Nee edukkura effort ellam oru naal kandippa nalla result kudukkum. Un mela unakku nambikkai irukkanum.'],
-  ['Peace', 'Evlo busy ah irundhaalum, un manasukku konjam nimmadhi kidaikkattum. Unakku thevaiyana calm days neraya varattum.'],
-  ['Dreams', 'Nee aasai padra vishayangal ellam konjam konjama nijama aaganum. Give up pannama try pannite iru.'],
-  ['Friendship', 'Namma rendu perukkum evlo work irundhaalum, pesi sirikka time mattum eppovum irukkattum.'],
-  ['Laughter', 'Unakku sirikka reason thevaiye illa. Aana indha varusham sirikka reasons mattum neraya kidaikkattum.'],
-  ['Sweetness', 'Life la konjam chocolate, konjam adventure, neraya happy moments irukkattum. Treat mattum marandhudaadha!'],
-  ['Memories', 'Indha birthday year mudiyumbodhu, thirumbi paatha unakku pidicha memories neraya irukkanum.'],
-];
-const brownies = [
-  'Indha slice unakku. Un sirippu mattum ippadiye irukkanum.',
-  'Un kooda irukkura simple moments kooda nalla memory aagidum.',
-  'Sila conversations ku reason thevai illa; pesinaale day better aagidum.',
-  'Unakku kashtama irundha sollu. Advice venumna sollu; illa summa kekkavum naan irukken.',
-  'Un kindness ah maathikaadha. Adhu dhaan unna nee aakkudhu.',
-  'Innum neraya laughs, random plans, and unforgettable memories namakku baaki irukku.',
-  'Best friend kidaikkaradhu luck. Adha appreciate panna theriyanum. Lucky to have you, Madam.',
-  'Kadaisi slice unakku dhaan... aana next time treat nee vaanganum!',
-];
-const bars = [
-  'Madam, konjam break edunga. Ella responsibility um ippo konjam wait pannattum.',
-  'Stress ah konjam side la vechidu. Indha small chocolate break unakkaga.',
-  'Unakku happy ah irukka reason thevai illa. Sometimes just enjoy the moment.',
-  'Chocolate share pannalaam... aana last piece pathi negotiation illa!',
-];
-const meows = [
-  'Meow! Madam, indha cat ah vida stubborn ah irukka mudiyuma? 😼',
-  'Purr... attitude full ah irukku, aana treat kudutha udane best friend!',
-  'Meow! Enna paakra? Birthday girl ku special attention venum pola!',
-  'Purr... teasing ellam oru pakkam. Un sirippu eppovum miss aaga koodadhu, Black Cat.',
-];
-// Edit these lines to finish the letter in your own words.
-const letter = [
-  'Hey Kavipriya! ❤️',
-  '',
-  'Happy Birthday, Madam!',
-  'Indha naal unakku romba special ah irukkanum.',
-  'Eppovum ippadiye sirichitte iru.',
-  '',
-  'Un best friend',
-].join('\n');
+// Chocolate bar: 3 pieces -> 4
+swap('[0,1,2].map(i=>{const x=40+i*68', '[0,1,2,3].map(i=>{const x=40+i*68');
+swap('viewBox="0 0 280 330"', 'viewBox="0 0 348 330"');
+swap('width="212" height="306"', 'width="280" height="306"');
+swap('M0 0H280V160L245 168', 'M0 0H348V160L320 155 295 168 270 155 245 168');
+swap('M0 330H280V160L245 168', 'M0 330H348V160L320 155 295 168 270 155 245 168');
+swap('kk.length===3', 'kk.length===4');
+swap('meows[mw%4]', 'meows[mw%meows.length]');
 
-const css = `
-.bd{min-height:100vh;background:#2b1620;color:#fff4e6;font-family:Georgia,serif;padding:24px 16px;text-align:center}
-.bd main{max-width:640px;margin:0 auto}
-.bd h1{font-size:clamp(2rem,9vw,3.4rem);color:#f3c66b;margin:16px 0}
-.bd h2{color:#f6a5b8;margin:40px 0 12px}
-.bd button{font:inherit;cursor:pointer;border:0;border-radius:12px;padding:12px 16px;background:#f3c66b;color:#2b1620}
-.bd button:focus-visible{outline:3px solid #fff}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
-.bd .choc{background:#6b3a2a;color:#fff4e6}
-.note{background:#fff4e6;color:#2b1620;border-radius:12px;padding:16px;margin-top:12px;line-height:1.6}
-.letter{white-space:pre-wrap;text-align:left;min-height:12em}
-.cake{font-size:6rem}
-`;
+// Simple Thanglish on all pages
+[
+ ["'PIN thappu Madam, innoru thadava.'", "'Thappu da Madam 😜 innoru vaati try pannu'"],
+ ['ask="Inniku full ah unga naal." yes="Start pannalam"', 'ask="Inniku full ah un naal dhaan da 🥳" yes="Aarambikkalaam ✨"'],
+ ['h="Oru chocolate edu" ask="Pudicha cake illama birthday ah?" yes="Unakaga cake irukku"', 'h="Oru chocolate edu da 🍫" ask="Cake illaama birthday ah Madam? 😄" yes="Cake paakalaam 🎂"'],
+ ["'Ovvoru chocolate kullayum oru wish irukku.'", "'Ovvoru chocolate kullayum unakku oru wish irukku 🤍'"],
+ ['Innum sweet venuma?', 'Innum sweet venuma da? 😋'],
+ ['h="Un chocolate cake" ask="Neraya odita, konjam ukkaru." yes="Konjam rest edukalam"', 'h="Un chocolate cake 🍰" ask="Saapta podhum, konjam rest edu Madam 😌" yes="Break edukkalaam 🍫"'],
+ ["'Slice ah tap panni saapdu.'", "'Piece ah thottu saapdu da 😋'"],
+ ['Innoru slice venuma?', 'Innoru piece venuma? 🍰'],
+ ['h="Break time" ask="Unna paaka oruthar wait panraanga." yes="Paakalam vaa"', 'h="Chocolate break 🍫" ask="Unakkaaga oruthar wait pannraanga da 👀" yes="Yaarunu paakalaam 🐾"'],
+ ["'Ovvonna tap panni odachu saapdu.'", "'Ovvoru piece ah odachu saapdu Madam 😄'"],
+ ['Innum konjam saapdu', 'Innum konjam venuma? 🤤'],
+ ['h="En Black Cat ku" ask="Ippo un wish ku neram." yes="Wish panna vaa"', 'h="En Black Cat ku 🐈‍⬛" ask="Vambu podhum, ippo wish time 🎂" yes="Wish pannalaam ✨"'],
+ ["'Enna tap pannu!'", "'Thottu paaru da, thairiyam irundhaa 😼'"],
+ ["'Un wish nadakkattum ✨':'Kanna moodi wish pannu'", "'Un wish nadakkum da ✨':'Candle oodhu Madam 🎂'"],
+ ['ask="Sila naatkal marakkave mudiyadhu." yes="Nyabagam paakalam"', 'ask="Sila naal marakkave mudiyaadhu da 🥹" yes="Nyabagam paakalaam 📸"'],
+ ['h="Namma memories 📸"', 'h="Namma nyabagangal 📸"'],
+ ["'Meadhuva thiruppi paaru 👈'", "'Medhuvaa thiruppi paaru da 👈'"],
+ ["'👈 aduthu · munnadi 👉':'Kadhai innum mudiyala...'", "'👈 aduthadhu · munnadi 👉':'Namma kadhai innum mudiyala 🤍'"],
+ ['Unakaga ezhudhunadhu 💌', 'Unakkaaga ezhudhinadhu 💌'],
+ ['h="Unakaga oru letter" ask="Nee illana indha varusham saadharanama poirukum." yes="Idhayum paaru"', 'h="Unakku oru letter 💌" ask="Nee illanaa indha varusham saadhaarana varusham dhaan da 🤍" yes="Kadaisi surprise 🎁"'],
+ ['Envelope ah tap panni open pannu', 'Envelope ah thottu open pannu da 💌'],
+ ['<b>Eppovum santhoshama iru</b>', '<b>Eppovum santhoshama iru da</b>'],
+].forEach(([a, b]) => swap(a, b));
 
-function Picker({ items, label, className }) {
-  const [open, setOpen] = useState(null);
-  return (
-    <>
-      <div className="grid">
-        {items.map((_, i) => (
-          <button key={i} className={className} aria-pressed={open === i} onClick={() => setOpen(i)}>
-            {label(i)}
-          </button>
-        ))}
-      </div>
-      {open !== null && (
-        <p className="note">{Array.isArray(items[open]) ? items[open][1] : items[open]}</p>
-      )}
-    </>
-  );
-}
-
-export default function App() {
-  const [blown, setBlown] = useState(false);
-  const [meow, setMeow] = useState(-1);
-  const [reading, setReading] = useState(false);
-  const [typed, setTyped] = useState(0);
-  const [playing, setPlaying] = useState(false);
-  const audio = useRef(null);
-
-  useEffect(() => {
-    if (!reading) return;
-    const id = setInterval(() => setTyped((n) => Math.min(n + 1, letter.length)), 40);
-    return () => clearInterval(id);
-  }, [reading]);
-
-  // Simple looping melody made with the Web Audio API (no music file needed)
-  useEffect(() => {
-    if (!playing) return;
-    const ctx = audio.current;
-    const notes = [523, 659, 784, 659, 698, 880, 784, 587];
-    let i = 0;
-    const id = setInterval(() => {
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.frequency.value = notes[i++ % notes.length];
-      gain.gain.setValueAtTime(0.08, ctx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.4);
-      osc.connect(gain).connect(ctx.destination);
-      osc.start();
-      osc.stop(ctx.currentTime + 0.4);
-    }, 420);
-    return () => clearInterval(id);
-  }, [playing]);
-
-  const toggleMusic = () => {
-    if (!audio.current) audio.current = new (window.AudioContext || window.webkitAudioContext)();
-    audio.current.resume();
-    setPlaying((p) => !p);
-  };
-
-  const blow = () => {
-    setBlown(true);
-    boom();
-    fireworks();
-  };
-
-  return (
-    <div className="bd">
-      <style>{css}</style>
-      <main>
-        <h1>Happy Birthday, Kavipriya!</h1>
-        <button onClick={toggleMusic}>{playing ? 'Stop music' : 'Play music'}</button>
-
-        <div className="cake" role="img" aria-label="Birthday cake">{blown ? '🍰' : '🎂'}</div>
-        <button onClick={blow}>{blown ? 'Celebrate again' : 'Blow the candles'}</button>
-
-        <h2>Wishes for you</h2>
-        <Picker items={wishes} label={(i) => wishes[i][0]} />
-
-        <h2>Brownie slices</h2>
-        <Picker items={brownies} label={(i) => `Slice ${i + 1}`} className="choc" />
-
-        <h2>Chocolate break</h2>
-        <Picker items={bars} label={(i) => `🍫 ${i + 1}`} className="choc" />
-
-        <h2>Black cat</h2>
-        <button onClick={() => setMeow((m) => (m + 1) % meows.length)}>🐈‍⬛ Tap the cat</button>
-        {meow >= 0 && <p className="note">{meows[meow]}</p>}
-
-        <h2>A letter for you</h2>
-        {reading ? (
-          <p className="note letter">{letter.slice(0, typed)}</p>
-        ) : (
-          <button onClick={() => setReading(true)}>Open the letter</button>
-        )}
-      </main>
-    </div>
-  );
-}
+const extra = "\nconst wishes=[\n['Santhosham','Da, un sirippu eppovum kuraiya koodadhu 😊'],\n['Health','Madam, time ku saapdu da. Nee nalla irukkanum 🤍'],\n['Jeyikkanum','Nee podra kashtam veena pogaadhu da 💪'],\n['Nimmadhi','Un manasu eppovum lesa irukkanum 🌸'],\n['Kanavu','Un aasai ellam nijama aaganum da ✨'],\n['Friendship','Sanda vandhaalum pesaama irukka koodadhu 🤝'],\n['Sirippu','Kaaranam illaama kooda siri Madam 😄'],\n['Sweet','Indha varusham full ah sweet ah irukkanum 🍫'],\n['Nyabagam','Nalla nalla nyabagam niraya serkkalam da 📸']];\nconst brownies=['Nee irundhaa bore eh adikkaadhu da 😄','Un kitta edhu venaalum sollalaam 🤍','Sila naal un oru message podhum 📱','Nee nalla kekkura aalu Madam 👂','Un nalla manasa maathikkaadha da 🌸','Innum niraya treat baaki irukku 😜','Unna maari friend kedaikkaradhu kashtam 🥹','Kadaisi piece unakku dhaan da 🍰'];\nconst bars=['Mood off ah Madam? Chocolate saapdu 🍫','Un kavalai ellam karanju pogattum da 🤍','Konjam rest edu, neeyum mukkiyam 😌','Naalaavadhu piece enakku kudu da 😜'];\nconst meows=['Meow! Black Cat ku innum oru vayasu koodiduchu 😹','Kovama? Moonji paaru, poori maari irukku 😼','Black Cat, treat eppo? Nazhuvaadha 🍕','Nee azhagu dhaan... thoongum bodhu mattum 😴','Scratch pannaadha da, birthday nu vidren 🐾','Black Cat ku attitude mattum full size 😎','Cake ah nee mattum saapta, sanda confirm 🎂','Seri seri, nee dhaan en favourite Black Cat 🖤'];\nconst captions=['Indha naal marakka mudiyaadhu 🥹','Ippo paathaalum sirippu varudhu 😄','Andha sirippu dhaan highlight ✨','Saadha naal, special aayiduchu 🤍','Nalla company, nalla naal 🤝','Innoru vaati polaama da? 🚶','Niraya pesinom, niraya sirichom 😂','Neram ponadhe theriyala ⏳','Chinna nyabagam, romba pudikkum 🌸','Idhu dhaan namma friendship 🫶','Ippadiye sirichitte iru Madam 😊','Photo pazhasaagum, paasam aagaadhu 📸','Indha varusham kedacha nalla friend 🤍','Plan pannala, semma ah irundhuchu 🎉','Marakka mudiyaadha oru naal 💫','Innoru pudicha nyabagam 🌷','Innum niraya baaki irukku da 🙌','Eppovum santhoshama iru ❤️'];\nconst letter=`Hey Madam 👋\n\nHappy Birthday da! 🎂\n\nInniku mattum sirikkaama padi, konjam manasula irundhu solren 🤍\n\nIndha varusham dhaan friend aanom, aana romba naal pazhagina maari irukku 🥹\n\nUn kooda pesunaa saadha naal kooda nalla naal aayidum.\n\nKashtama irundhaa sollu da, naan kekkuren. Santhoshama irundhaalum sollu, treat kekkuren 😜\n\nNalla saapdu, nalla thoongu, nalla siri Madam. Nee nenaikkiradhu ellam nadakkum ✨\n\nUn best friend,\nIkjas Rasool 🤝`;\n\nfunction LockHint({err}){const[n,setN]=useState(0);useEffect(()=>{if(err)setN(v=>v+1)},[err]);\nconst h=['Nee indha ulagathukku vandha naal da 👶','Cake vettura naal + nee porandha varusham 🎂','DD MM YYYY nu podu Madam 😄'];\nreturn <><p className=\"tag\">Idhu unakku mattum da, Madam 🤍</p><p className=\"hint\">🔑 {h[Math.min(n,2)]}</p></>}\n\nfunction Gift({Page,done}){const[n,setN]=useState(0);\nconst msg=['Gift ah moonu thadava thattu da 👇','Aiyo Madam, innum konjam 😄','Innum oru thadava dhaan! 🥹','Unakkaaga dhaan idhellaam panninen 🤍'];\nreturn <Page t=\"rose-dark\" h=\"Vaanga Madam 🥹\" ask=\"Ulla innum niraya irukku da ✨\" yes=\"Ulla polaam 🎀\" go={done} ready={n>=3}>\n<button className={'gbtn s'+n} key={n} aria-label=\"Open the gift\" onClick={()=>setN(v=>Math.min(v+1,3))}>{n<3?'🎁':'💝'}</button>\n<p className=\"note\">{msg[n]}</p></Page>}\n\nfunction Blow({onOut,quiet}){const[st,setSt]=useState('ask');const[lv,setLv]=useState(0);const ref=useRef({});\nconst stop=()=>{const r=ref.current;clearInterval(r.t);r.s?.getTracks().forEach(t=>t.stop());r.a?.close();ref.current={}};\nuseEffect(()=>stop,[]);\nconst done=()=>{stop();onOut()};\nconst mic=async()=>{quiet();try{\nconst s=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});\nconst a=new (window.AudioContext||window.webkitAudioContext)();await a.resume();\nconst an=a.createAnalyser();an.fftSize=1024;a.createMediaStreamSource(s).connect(an);\nconst b=new Uint8Array(1024);let k=0,base=0,hit=0;setSt('wait');\nref.current={a,s,t:setInterval(()=>{an.getByteTimeDomainData(b);\nconst v=Math.sqrt(b.reduce((p,x)=>p+(x-128)**2,0)/1024)/128;\nif(k<12){base+=v/12;if(++k===12)setSt('on');return}\nconst need=Math.min(.12,Math.max(.045,base*2.5));\nsetLv(Math.min(100,v/need*100));\nhit=v>need?hit+1:Math.max(0,hit-1);if(hit>=4)done()},50)};\n}catch{setSt('no')}};\nreturn <>{st==='ask'&&<><p>Kanna moodi oru wish nenachuko da 🤍</p><button className=\"btn\" onClick={mic}>🎤 Wish panni oodhu</button></>}\n{st==='wait'&&<p>Oru second... 🤫</p>}\n{st==='on'&&<><p>Ippo phone kitta vandhu oodhu! 🌬️</p><div className=\"meter\"><i style={{width:lv+'%'}}/></div></>}\n{st==='no'&&<p>Mic permission kedaikkala da 😅</p>}\n<button className=\"link\" onClick={done}>Inga thottu anaikkalam 🕯️</button></>}\n\nconst load=src=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src});\nasync function save(){\nawait Promise.all(['80px \"Great Vibes\"','800 80px \"Playfair Display\"','40px Poppins'].map(f=>document.fonts.load(f)));\nconst c=document.createElement('canvas');c.width=1080;c.height=1620;const x=c.getContext('2d');\nconst g=x.createRadialGradient(540,600,50,540,810,1100);g.addColorStop(0,'#6d2147');g.addColorStop(1,'#1c0716');x.fillStyle=g;x.fillRect(0,0,1080,1620);\nfor(let i=0;i<170;i++){x.globalAlpha=.25+(i%5)*.15;x.fillStyle=['#ffd97a','#ff8fb1','#fff4e6'][i%3];x.beginPath();x.arc((i*397)%1080,(i*631)%1620,2+i%5,0,7);x.fill()}\nx.globalAlpha=1;x.strokeStyle='#e8bd5f';[[30,8],[52,2]].forEach(([m,w])=>{x.lineWidth=w;x.strokeRect(m,m,1080-2*m,1620-2*m)});\nx.textAlign='center';const t=(v,y,f,col)=>{x.font=f;x.fillStyle=col;x.fillText(v,540,y,920)};\nt('✨ 27 December ✨',140,'40px Poppins','#ffd97a');\nx.shadowColor='#ffb84d';x.shadowBlur=30;t('Happy Birthday',290,'140px \"Great Vibes\"','#ffe3a3');x.shadowBlur=0;\nt('Kavipriya',420,'800 108px \"Playfair Display\"','#fff4e6');\nconst photo=await load('/photos/1.jpg');\nconst cake=await load('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(cakeSvg(false)));\nx.save();x.beginPath();x.arc(540,760,270,0,7);x.fillStyle='#fff4e6';x.fill();x.clip();\nconst im=photo||cake;if(im){const w=im.width||500,h=im.height||500,k=photo?Math.max(540/w,540/h):Math.min(440/w,440/h);x.drawImage(im,540-w*k/2,760-h*k/2,w*k,h*k)}\nx.restore();x.lineWidth=14;x.beginPath();x.arc(540,760,278,0,7);x.stroke();\nx.font='90px serif';[['🎈',150,620],['🎈',930,620],['🎂',170,1000],['🎁',910,1000]].forEach(([e,a,b])=>x.fillText(e,a,b));\n['Madam, nee en life la kedacha','oru azhagaana friend da 🤍','Un sirippu eppovum maraiya koodadhu.','Nee nenaikkiradhu ellam nadakkanum ✨'].forEach((v,i)=>t(v,1140+i*66,'40px Poppins','#fff4e6'));\nt('Anbudan, Ikjas Rasool',1500,'70px \"Great Vibes\"','#ffd97a');\nconst a=document.createElement('a');a.href=c.toDataURL('image/png');a.download='Happy-Birthday-Kavipriya.png';a.click()}\n\nfunction sing(){const a=new (window.AudioContext||window.webkitAudioContext)();let at=a.currentTime;\n[[392,.3],[392,.2],[440,.5],[392,.5],[523,.5],[494,.9],[392,.3],[392,.2],[440,.5],[392,.5],[587,.5],[523,.9],[392,.3],[392,.2],[784,.5],[659,.5],[523,.5],[494,.5],[440,.8],[698,.3],[698,.2],[659,.5],[523,.5],[587,.5],[523,1.2]].forEach(([f,d])=>{const o=a.createOscillator(),g=a.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.2,at);g.gain.exponentialRampToValueAtTime(.001,at+d);o.connect(g).connect(a.destination);o.start(at);o.stop(at+d);at+=d})}\n\nconst coupons=['Oru chocolate treat 🍫','Un kadhai full ah kekkuren 👂','Oru ice cream 🍦','Oru sanda la nee win 🏆','Un favourite snack 🍟','Oru naal no vambu 😇'];\nfunction Final({onBoom,onReplay}){const[gift,setGift]=useState('');const[spin,setSpin]=useState(false);\nconst roll=()=>{setSpin(true);let n=0;const id=setInterval(()=>{setGift(coupons[Math.floor(Math.random()*6)]);if(++n>15){clearInterval(id);setSpin(false);onBoom()}},100)};\nreturn <div className=\"page rose-dark\"><div className=\"wrap fin\">\n<div className=\"fcard\"><div className=\"crown\">👑</div><p className=\"script big\">Happy Birthday</p><h1>Kavipriya</h1>\n<div dangerouslySetInnerHTML={{__html:cakeSvg(false)}} className=\"svgcake\"/>\n<p>Madam, nee porandha naal enakkum special dhaan da 🥹</p><p>Eppovum ippadiye sirichitte iru 🤍</p><p className=\"sign\">Anbudan,<br/><b>Ikjas Rasool</b></p></div>\n<button className=\"btn\" onClick={()=>{sing();onBoom()}}>🎶 Unakkaaga oru paattu</button>\n<button className=\"btn\" disabled={spin||!!gift} onClick={roll}>🎡 Un birthday coupon edu</button>\n{gift&&<p className=\"coupon\">{gift}<small>{spin?'...':'Screenshot edu da, naan tharen 😄'}</small></p>}\n<button className=\"btn\" onClick={save}>💌 Birthday card download pannu</button>\n<button className=\"btn ghost\" onClick={onReplay}>🔁 Innoru vaati paakalam</button></div></div>}\n\nconst css=`\n.pad button{-webkit-tap-highlight-color:transparent;user-select:none}.pad button:focus:not(:focus-visible){outline:0;box-shadow:none}\n.gbtn{font-size:7rem;background:none;border:0;cursor:pointer;animation:pop .5s}.gbtn.s1{font-size:8rem}.gbtn.s2{font-size:9rem}@keyframes pop{50%{transform:rotate(12deg) scale(1.2)}}\n.meter{width:min(260px,80%);height:12px;margin:0 auto;border:1px solid #e8bd5f;border-radius:9px;overflow:hidden}.meter i{display:block;height:100%;background:#ffd97a}\n.fin{display:flex;flex-direction:column;align-items:center;gap:12px;width:min(440px,100%);margin:auto;text-align:center}\n.fcard{box-sizing:border-box;width:100%;padding:24px 18px;border:3px double #e8bd5f;border-radius:24px;background:linear-gradient(#5b1c3c,#250a1c);color:#fff4e6}\n.fcard h1{color:#ffd97a;margin:0}.fcard .svgcake{max-width:220px;margin:auto}.fin .btn{width:100%}\n.coupon{width:100%;box-sizing:border-box;padding:16px;border:2px dashed #e8bd5f;border-radius:14px;background:#fff4e6;color:#4a2014;font-weight:700}.coupon small{display:block;font-weight:400}`;\n";
+if (s.includes('const fixes=')) s = s.replace('const fixes=', () => extra + '\nconst fixes=');
+else missed.push('const fixes=');
+fs.writeFileSync(file, s);
+console.log(missed.length ? 'Updated, but not found:\n' + missed.join('\n') : 'All changes applied ✅');
