@@ -106,15 +106,11 @@ return <div className="page rose-dark"><div className="wrap fin">
 <button className="btn ghost" onClick={onReplay}>🔁 Innoru vaati paakalam</button></div></div>}
 
 const css=`
-.fbook{position:relative;width:min(92vw,560px);aspect-ratio:3/2;margin:12px auto;perspective:1800px;touch-action:pan-y;cursor:grab;user-select:none;transition:none}
 .fhalf,.fleaf{position:absolute;top:0;width:50%;height:100%}.fl{left:0}.fr,.fleaf{left:50%}.fleaf{transform-style:preserve-3d;pointer-events:none;z-index:5}
 .fstrip{position:absolute;top:0;height:100%;transform-origin:left center;transform-style:preserve-3d}
 .fface{position:absolute;top:0;left:0;width:calc(100% + 1px);height:100%;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden}
 .fback{transform:rotateY(180deg)}.fface i{position:absolute;inset:0;background:#2a100a}.fslice{position:absolute;top:0;height:100%}
-.fpg{box-sizing:border-box;width:100%;height:100%;padding:7%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;background:#fff8ee;color:#4a2014;box-shadow:inset 0 0 18px #8d4a2e26}
-.fshot{flex:1;min-height:0;width:100%;background:#efe2cc}.fshot img{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none}
-.fpg p{margin:0;font-size:clamp(10px,2.8vw,14px);line-height:1.3}.fpg small{font-size:10px}
-.fcover{background:linear-gradient(135deg,#7a2448,#3a0f26);color:#ffe3a3}.fcover b{font-family:"Great Vibes",cursive;font-size:clamp(22px,7vw,40px);line-height:1.15}
+.fl .pg:not(.coverpage),.fback .pg:not(.coverpage){background:linear-gradient(270deg,#0004,#0000 16%),#fbf3e2;border-radius:10px 2px 2px 10px}
 .pad button{-webkit-tap-highlight-color:transparent;user-select:none}.pad button:focus:not(:focus-visible){outline:0;box-shadow:none}
 .gbtn{font-size:7rem;background:none;border:0;cursor:pointer;animation:pop .5s}.gbtn.s1{font-size:8rem}.gbtn.s2{font-size:9rem}@keyframes pop{50%{transform:rotate(12deg) scale(1.2)}}
 .meter{width:min(260px,80%);height:12px;margin:0 auto;border:1px solid #e8bd5f;border-radius:9px;overflow:hidden}.meter i{display:block;height:100%;background:#ffd97a}
@@ -170,7 +166,7 @@ const Balloons=()=><div className="balloons" aria-hidden="true">{[0,1,2,3,4,5].m
 
 const N=10; // strips per page: they bend one after another to make the curve
 function Album({done}){
-const[n,setN]=useState(0);const[turn,setTurn]=useState(null);const x0=useRef(null);const raf=useRef(0);const busy=useRef(false);const live=useRef(null);
+const[n,setN]=useState(0);const[bad,setBad]=useState({});const[turn,setTurn]=useState(null);const x0=useRef(null);const raf=useRef(0);const busy=useRef(false);const live=useRef(null);
 useEffect(()=>()=>cancelAnimationFrame(raf.current),[]);
 useEffect(()=>{for(let i=Math.max(1,2*n-3);i<=Math.min(18,2*n+5);i++)new Image().src=`/photos/${i}.jpg`},[n]);
 const set=t=>{live.current=t;setTurn(t)};
@@ -185,19 +181,17 @@ if(d<0&&n<10)set({k:n,p:Math.min(1,-d)});else if(d>0&&n>0)set({k:n-1,p:Math.max(
 const up=e=>{if(x0.current===null)return;const moved=e.clientX-x0.current;x0.current=null;const t=live.current;
 if(Math.abs(moved)<8){set(null);const r=e.currentTarget.getBoundingClientRect();flip(e.clientX>r.left+r.width/2?1:-1);return}
 if(t){const fwd=t.k===n;run(t.k,t.p,fwd?(t.p>.25?1:0):(t.p<.75?0:1))}};
-const side=i=>i===0?<div className="fpg fcover"><b>Madam<br/>Memories</b><span>♥</span><small>27 · 12</small></div>
-:i===19?<div className="fpg fcover"><b>Eppovum santhoshama iru da</b><span>🥹❤️</span></div>
-:<div className="fpg"><div className="fshot"><img draggable="false" src={`/photos/${i}.jpg`} alt={'Memory '+i}/></div><p>{captions[(i-1)%captions.length]}</p><small>{i}</small></div>;
+const side=i=>i===0?<div className="pg coverpage"><b>Madam<br/>Memories</b><span>♥</span><small>27 · 12</small></div>:i===19?<div className="pg"><b>Eppovum santhoshama iru da</b><span>🥹❤️</span></div>:<div className="pg"><div className="shot">{bad[i]?<div>📷<br/>Photo {i}</div>:<img draggable="false" src={`/photos/${i}.jpg`} alt={'Memory '+i} onError={()=>setBad(o=>({...o,[i]:true}))}/>}</div><p>{captions[(i-1)%captions.length]}</p><small>{i}</small></div>;
 const p=turn?turn.p:0,k=turn?turn.k:n;
 const left=k>0?side(2*k-1):null,right=turn?(k<9?side(2*k+2):null):(n<10?side(2*n):null);
 const shiftOf=s=>s===0?-25:s===10?25:0,shift=turn?shiftOf(k)+(shiftOf(k+1)-shiftOf(k))*p:shiftOf(n);
-const angle=i=>Math.max(-180,Math.min(0,-180*p+Math.sin(Math.PI*p)*70*(i/(N-1)-.3)));
+const angle=i=>Math.max(-180,Math.min(0,-180*p+Math.sin(Math.PI*p)*45*(i/(N-1)-.3)));
 const strip=i=>{if(i===N)return null;const a=angle(i),shade=Math.abs(Math.sin(a*Math.PI/180))*.35;
 return <div className="fstrip" style={{width:i?'100%':100/N+'%',left:i?'100%':0,transform:`rotateY(${a-(i?angle(i-1):0)}deg)`}}>
 <div className="fface"><div className="fslice" style={{width:N*100+'%',left:-i*100+'%'}}>{side(2*k)}</div><i style={{opacity:shade}}/></div>
 <div className="fface fback"><div className="fslice" style={{width:N*100+'%',left:-(N-1-i)*100+'%'}}>{side(2*k+1)}</div><i style={{opacity:shade}}/></div>
 {strip(i+1)}</div>};
-return <><div className="fbook" style={{transform:`translateX(${shift}%)`}} role="group" tabIndex={0} aria-label="Photo album" onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={()=>{x0.current=null;const t=live.current;if(t)run(t.k,t.p,t.k===n?0:1)}} onKeyDown={e=>{if(e.key==='ArrowRight')flip(1);if(e.key==='ArrowLeft')flip(-1)}}>
+return <><div className="book" style={{transform:`translateX(${shift}%)`,transition:'none'}} role="group" tabIndex={0} aria-label="Photo album" onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={()=>{x0.current=null;const t=live.current;if(t)run(t.k,t.p,t.k===n?0:1)}} onKeyDown={e=>{if(e.key==='ArrowRight')flip(1);if(e.key==='ArrowLeft')flip(-1)}}>
 <div className="fhalf fl">{left}</div><div className="fhalf fr">{right}</div>
 {turn&&<div className="fleaf">{strip(0)}</div>}</div>
 <p>{n===0?'Medhuvaa thiruppi paaru da 👈':n<10?'👈 aduthadhu · munnadi 👉':'Namma kadhai innum mudiyala 🤍'}</p>{n===10&&<button className="btn" onClick={done}>Unakkaaga ezhudhinadhu 💌</button>}</>}
