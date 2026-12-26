@@ -41,7 +41,7 @@ const h=['Nee indha ulagathukku vandha naal da 👶','Cake vettura naal + nee po
 return <><p className="tag">Idhu unakku mattum da, Madam 🤍</p><p className="hint">🔑 {h[Math.min(n,2)]}</p></>}
 
 function Gift({Page,done}){const[n,setN]=useState(0);
-const msg=['Gift ah moonu thadava thattu da 👇','Aiyo Madam, innum konjam 😄','Innum oru thadava dhaan! 🥹','Unakkaaga dhaan idhellaam panninen 🤍'];
+const msg=['Gift ah moonu thadava thattu da 👇','Aiyo Madam, innum konjam 😄','Innum oru thadava dhaan! 🥹','Unakkaaga oru chinna gift pannen 🤍'];
 return <Page t="rose-dark" h="Vaanga Madam 🥹" ask="Ulla innum niraya irukku da ✨" yes="Ulla polaam 🎀" go={done} ready={n>=3}>
 <button className={'gbtn s'+n} key={n} aria-label="Open the gift" onClick={()=>setN(v=>Math.min(v+1,3))}>{n<3?'🎁':'💝'}</button>
 <p className="note">{msg[n]}</p></Page>}
@@ -51,21 +51,24 @@ const stop=()=>{const r=ref.current;clearInterval(r.t);r.s?.getTracks().forEach(
 useEffect(()=>stop,[]);
 const done=()=>{stop();onOut()};
 const mic=async()=>{quiet();try{
-const s=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});
-const a=new (window.AudioContext||window.webkitAudioContext)();await a.resume();
-const an=a.createAnalyser();an.fftSize=1024;a.createMediaStreamSource(s).connect(an);
-const b=new Uint8Array(1024);let k=0,base=0,hit=0;setSt('wait');
-ref.current={a,s,t:setInterval(()=>{an.getByteTimeDomainData(b);
-const v=Math.sqrt(b.reduce((p,x)=>p+(x-128)**2,0)/1024)/128;
-if(k<12){base+=v/12;if(++k===12)setSt('on');return}
-const need=Math.min(.12,Math.max(.045,base*2.5));
+// Phone fix: create and resume audio inside the tap, before waiting for permission
+const a=new (window.AudioContext||window.webkitAudioContext)();a.resume();ref.current={a};
+const s=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:true}});
+ref.current.s=s;await a.resume();
+const an=a.createAnalyser();an.fftSize=2048;a.createMediaStreamSource(s).connect(an);
+const b=new Uint8Array(2048);let k=0,base=0,hit=0;setSt('wait');
+ref.current.t=setInterval(()=>{if(a.state!=='running'){a.resume();return}an.getByteTimeDomainData(b);
+const v=Math.sqrt(b.reduce((p,x)=>p+(x-128)**2,0)/b.length)/128;
+k++;if(k<=12){base+=v/12;if(k===12)setSt('on');return}
+// Gets a little more sensitive if nothing is detected for a few seconds
+const need=Math.min(.09,Math.max(.025,base*2.2))*Math.max(.6,1-(k-12)/300);
 setLv(Math.min(100,v/need*100));
-hit=v>need?hit+1:Math.max(0,hit-1);if(hit>=4)done()},50)};
-}catch{setSt('no')}};
+hit=v>need?hit+1:Math.max(0,hit-1);if(hit>=3)done()},50);
+}catch{stop();setSt('no')}};
 return <>{st==='ask'&&<><p>Kanna moodi oru wish nenachuko da 🤍</p><button className="btn" onClick={mic}>🎤 Wish panni oodhu</button></>}
 {st==='wait'&&<p>Oru second... 🤫</p>}
-{st==='on'&&<><p>Ippo phone kitta vandhu oodhu! 🌬️</p><div className="meter"><i style={{width:lv+'%'}}/></div></>}
-{st==='no'&&<p>Mic permission kedaikkala da 😅</p>}
+{st==='on'&&<><p>Phone keezha irukka mic kitta oodhu da! 🌬️</p><div className="meter"><i style={{width:lv+'%'}}/></div></>}
+{st==='no'&&<p>Mic velai seiyala da 😅 Chrome illa Safari la open panni mic Allow pannu</p>}
 <button className="link" onClick={done}>Inga thottu anaikkalam 🕯️</button></>}
 
 const load=src=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src});
