@@ -88,7 +88,7 @@ x.save();x.beginPath();x.arc(540,760,270,0,7);x.fillStyle='#fff4e6';x.fill();x.c
 const im=photo||cake;if(im){const w=im.width||500,h=im.height||500,k=photo?Math.max(540/w,540/h):Math.min(440/w,440/h);x.drawImage(im,540-w*k/2,760-h*k/2,w*k,h*k)}
 x.restore();x.lineWidth=14;x.beginPath();x.arc(540,760,278,0,7);x.stroke();
 x.font='90px serif';[['🎈',150,620],['🎈',930,620],['🎂',170,1000],['🎁',910,1000]].forEach(([e,a,b])=>x.fillText(e,a,b));
-['Madam, nee en life la kedacha','oru nalla friend ga 🤍','Un sirippu eppovum maraiya koodadhu.','Nee nenaikkiradhu ellam nadakkanum ✨'].forEach((v,i)=>t(v,1140+i*66,'40px Poppins','#fff4e6'));
+['Madam, nee en life la kedacha','oru azhagaana friend da 🤍','Un sirippu eppovum maraiya koodadhu.','Nee nenaikkiradhu ellam nadakkanum ✨'].forEach((v,i)=>t(v,1140+i*66,'40px Poppins','#fff4e6'));
 t('Anbudan, Ikjas Rasool',1500,'70px "Great Vibes"','#ffd97a');
 const a=document.createElement('a');a.href=c.toDataURL('image/png');a.download='Happy-Birthday-Kavipriya.png';a.click()}
 
