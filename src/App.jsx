@@ -89,8 +89,6 @@ x.font='90px serif';[['🎈',150,620],['🎈',930,620],['🎂',170,1000],['🎁'
 t('Anbudan, Ikjas Rasool',1500,'70px "Great Vibes"','#ffd97a');
 const a=document.createElement('a');a.href=c.toDataURL('image/png');a.download='Happy-Birthday-Kavipriya.png';a.click()}
 
-function sing(){const a=new (window.AudioContext||window.webkitAudioContext)();let at=a.currentTime;
-[[392,.3],[392,.2],[440,.5],[392,.5],[523,.5],[494,.9],[392,.3],[392,.2],[440,.5],[392,.5],[587,.5],[523,.9],[392,.3],[392,.2],[784,.5],[659,.5],[523,.5],[494,.5],[440,.8],[698,.3],[698,.2],[659,.5],[523,.5],[587,.5],[523,1.2]].forEach(([f,d])=>{const o=a.createOscillator(),g=a.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.2,at);g.gain.exponentialRampToValueAtTime(.001,at+d);o.connect(g).connect(a.destination);o.start(at);o.stop(at+d);at+=d})}
 
 const coupons=['Oru chocolate treat 🍫','Un kadhai full ah kekkuren 👂','Oru ice cream 🍦','Oru sanda la nee win 🏆','Un favourite snack 🍟','Oru naal no vambu 😇'];
 function Final({onBoom,onReplay}){const[gift,setGift]=useState('');const[spin,setSpin]=useState(false);
@@ -99,7 +97,6 @@ return <div className="page rose-dark"><div className="wrap fin">
 <div className="fcard"><div className="crown">👑</div><p className="script big">Happy Birthday</p><h1>Kavipriya</h1>
 <div dangerouslySetInnerHTML={{__html:cakeSvg(false)}} className="svgcake"/>
 <p>Madam, nee porandha naal enakkum special dhaan da 🥹</p><p>Eppovum ippadiye sirichitte iru 🤍</p><p className="sign">Anbudan,<br/><b>Ikjas Rasool</b></p></div>
-<button className="btn" onClick={()=>{sing();onBoom()}}>🎶 Unakkaaga oru paattu</button>
 <button className="btn" disabled={spin||!!gift} onClick={roll}>🎡 Un birthday coupon edu</button>
 {gift&&<p className="coupon">{gift}<small>{spin?'...':'Screenshot edu da, naan tharen 😄'}</small></p>}
 <button className="btn" onClick={save}>💌 Birthday card download pannu</button>
